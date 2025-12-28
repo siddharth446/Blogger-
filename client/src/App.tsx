@@ -5,12 +5,26 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
+/**
+ * App Router
+ * Design: Elegant Professional Finance Blog
+ * Theme: Dark navy + Gold + Cream background
+ * Typography: Cormorant Garamond (display) + Lora (body)
+ */
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
+      <Route path={"\\"} component={Home} />
+      <Route path={"/blog"} component={Blog} />
+      <Route path={"/blog/:id"} component={BlogPost} />
+      <Route path={"/about"} component={About} />
+      <Route path={"/contact"} component={Contact} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -19,9 +33,9 @@ function Router() {
 }
 
 // NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+// - Elegant Professional theme with dark navy primary, gold accents, and cream background
+// - Cormorant Garamond for display headings, Lora for body text
+// - Light theme for better readability of financial content
 
 function App() {
   return (
